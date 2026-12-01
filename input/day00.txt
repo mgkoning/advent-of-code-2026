@@ -1,0 +1,1 @@
+add day<n>.txt per day, where n is the puzzle number with 2 digits (i.e., day01.txt)
