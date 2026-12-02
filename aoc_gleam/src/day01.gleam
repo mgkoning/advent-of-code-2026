@@ -5,7 +5,7 @@ import gleam/list
 import gleam/result
 import gleam/string
 
-pub fn day01(input: String) {
+pub fn day01(input: String) -> Nil {
   let sorted_by_occurrence =
     string.split(input, "\n")
     |> list.map(int.parse)
