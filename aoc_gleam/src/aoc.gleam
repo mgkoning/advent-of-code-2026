@@ -1,13 +1,57 @@
+import argv
 import day01
 import day02
 import day03
+import gleam/dict
+import gleam/int
+import gleam/io
+import gleam/list
+import gleam/time/calendar
+import gleam/time/timestamp
 import simplifile
 
 pub fn main() -> Nil {
-  // let assert Ok(input) = simplifile.read("../input/day01.txt")
-  // day01.day01(input)
-  // let assert Ok(input) = simplifile.read("../input/day02.txt")
-  // day02.day02(input)
-  let assert Ok(input) = simplifile.read("../input/day03.txt")
-  day03.day03(input)
+  let day = case argv.load().arguments {
+    [n] -> int.parse(n)
+    _ -> {
+      let #(calendar.Date(_, _, day), _) =
+        timestamp.system_time()
+        |> timestamp.to_calendar(calendar.local_offset())
+      Ok(day)
+    }
+  }
+  case day {
+    Ok(day) -> run_puzzle(day)
+    Error(_) ->
+      io.println(
+        "Please either supply a day number as an argument or no arguments",
+      )
+  }
+}
+
+fn run_puzzle(day: Int) -> Nil {
+  case dict.get(puzzle_runners(), day) {
+    Ok(runner) -> {
+      let assert Ok(input) =
+        simplifile.read("../input/day" <> digits2(day) <> ".txt")
+      runner(input)
+    }
+    Error(_) -> {
+      io.println("Day not supported: " <> int.to_string(day))
+    }
+  }
+}
+
+fn puzzle_runners() {
+  [day01.day01, day02.day02, day03.day03]
+  |> list.index_map(fn(p, i) { #(i + 1, p) })
+  |> dict.from_list
+}
+
+fn digits2(val: Int) {
+  let prefix = case val {
+    n if n < 10 -> "0"
+    _ -> ""
+  }
+  prefix <> int.to_string(val)
 }
