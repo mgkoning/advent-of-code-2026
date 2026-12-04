@@ -1,9 +1,10 @@
+import generate
 import gleam/int
 import gleam/io
 import gleam/list
 import gleam/pair
 import gleam/set
-import gleam/string
+import read
 
 type Coord =
   #(Int, Int)
@@ -21,9 +22,9 @@ pub fn day03(input: String) -> Nil {
     |> list.map(pair.second)
     |> list.max(int.compare)
   let to_check =
-    make_range(0, max_x)
+    generate.range(0, max_x)
     |> list.flat_map(fn(x) {
-      make_range(0, max_y)
+      generate.range(0, max_y)
       |> list.map(fn(y) { #(x, y) })
     })
   let result_p1 =
@@ -47,7 +48,7 @@ fn count_artificial(
 ) -> Int {
   let #(x, y) = loc
   let max_side = int.min(max_x - x, max_y - y)
-  make_range(1, max_side + 1)
+  generate.range(1, max_side + 1)
   |> list.map(fn(side) {
     calc_squares(loc, side)
     |> list.count(fn(corners) {
@@ -67,7 +68,7 @@ fn squares_p2(loc: Coord, side: Int) -> List(List(Coord)) {
 
 fn squares(loc: Coord, side: Int, max_rot: Int) -> List(List(Coord)) {
   let #(x, y) = loc
-  make_range(0, int.min(side, max_rot + 1))
+  generate.range(0, int.min(side, max_rot + 1))
   |> list.map(fn(rot) {
     [
       #(x + rot, y),
@@ -78,17 +79,12 @@ fn squares(loc: Coord, side: Int, max_rot: Int) -> List(List(Coord)) {
   })
 }
 
-fn make_range(from, to) {
-  int.range(from, to, [], list.prepend)
-  |> list.reverse
-}
-
 fn tree_locations(input: String) -> set.Set(Coord) {
   input
-  |> lines
+  |> read.lines
   |> list.index_map(fn(line, y) {
     line
-    |> chars
+    |> read.chars
     |> list.index_map(fn(c, x) { #(#(x, y), c) })
   })
   |> list.flatten
@@ -98,12 +94,4 @@ fn tree_locations(input: String) -> set.Set(Coord) {
   })
   |> list.map(pair.first)
   |> set.from_list
-}
-
-fn lines(input: String) -> List(String) {
-  string.split(input, "\n")
-}
-
-fn chars(input: String) -> List(String) {
-  string.to_graphemes(input)
 }
