@@ -9,7 +9,6 @@ import read
 pub fn day04(input: String) -> Nil {
   let barcodes =
     input
-    |> string.trim
     |> read.lines
     |> list.map(read.chars)
   let total_instr =

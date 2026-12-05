@@ -14,7 +14,6 @@ pub fn day02(input: String) -> Nil {
 
   let program =
     input
-    |> string.trim
     |> string.to_graphemes
     |> list.map(fn(wp) {
       let assert Ok(i) = dict.get(waypoint_index, wp)

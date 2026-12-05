@@ -3,10 +3,12 @@ import day01
 import day02
 import day03
 import day04
+import day05
 import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
+import gleam/string
 import gleam/time/calendar
 import gleam/time/timestamp
 import simplifile
@@ -35,7 +37,7 @@ fn run_puzzle(day: Int) -> Nil {
     Ok(runner) -> {
       let assert Ok(input) =
         simplifile.read("../input/day" <> digits2(day) <> ".txt")
-      runner(input)
+      runner(string.trim(input))
     }
     Error(_) -> {
       io.println("Day not supported: " <> int.to_string(day))
@@ -44,7 +46,7 @@ fn run_puzzle(day: Int) -> Nil {
 }
 
 fn puzzle_runners() {
-  [day01.day01, day02.day02, day03.day03, day04.day04]
+  [day01.day01, day02.day02, day03.day03, day04.day04, day05.day05]
   |> list.index_map(fn(p, i) { #(i + 1, p) })
   |> dict.from_list
 }
