@@ -5,6 +5,10 @@ pub fn lines(input: String) -> List(String) {
   string.split(input, "\n")
 }
 
+pub fn words(input: String) -> List(String) {
+  string.split(input, on: " ")
+}
+
 pub fn chars(input: String) -> List(String) {
   string.to_graphemes(input)
 }

@@ -5,6 +5,7 @@ import day03
 import day04
 import day05
 import day06
+import day07
 import gleam/dict
 import gleam/int
 import gleam/io
@@ -47,7 +48,15 @@ fn run_puzzle(day: Int) -> Nil {
 }
 
 fn puzzle_runners() {
-  [day01.day01, day02.day02, day03.day03, day04.day04, day05.day05, day06.day06]
+  [
+    day01.day01,
+    day02.day02,
+    day03.day03,
+    day04.day04,
+    day05.day05,
+    day06.day06,
+    day07.day07,
+  ]
   |> list.index_map(fn(p, i) { #(i + 1, p) })
   |> dict.from_list
 }
